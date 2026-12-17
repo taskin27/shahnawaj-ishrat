@@ -294,3 +294,6 @@ h2:not(.section-title){font:400 1.08em/1.4 var(--cap);letter-spacing:.15em;color
  h1{font-size:12cqw}
 }
 
+
+.opening .tools{z-index:10}
+.opening .tools button:not(#music){display:none}

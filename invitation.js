@@ -125,6 +125,8 @@
     }
     if(!cover)return;
     opening=true;
+    tools.hidden=false;
+    if (!musicPaused) playMusic();
     window.scrollTo(0,0);
     complete=()=>{
       if(!cover)return;
@@ -148,10 +150,10 @@
     invitation.inert=true;
     html.classList.add('sealed');
     const button=$('#open');
-    let startY=null,dragged=false;
+    let startY=null,dragged=false,pulled=false;
     button.addEventListener('pointerdown',e=>{
       if(e.button!==0||!e.isPrimary||opening)return;
-      dragged=false;
+      dragged=false;pulled=false;
       const rect=button.getBoundingClientRect();
       if(e.clientY<rect.top+rect.height*.56)return;
       startY=e.clientY;
@@ -163,10 +165,15 @@
       const distance=Math.max(0,e.clientY-startY);
       if(distance>8)dragged=true;
       button.style.setProperty('--pull',Math.min(58,distance*.76)+'px');
-      if(distance>47){startY=null;unseal()}
+      if(distance>47) pulled=true
     });
     const reset=()=>{startY=null;button.classList.remove('pulling');if(!opening)button.style.removeProperty('--pull')};
-    button.addEventListener('pointerup',reset);
+    // Start sound on release so a touch gesture also activates playback on mobile.
+    button.addEventListener('pointerup',e=>{
+      if (!e.isPrimary) return;
+      if (startY!==null && (pulled || e.clientY-startY>47)) unseal();
+      reset();
+    });
     button.addEventListener('pointercancel',reset);
     button.addEventListener('click',e=>{if(!dragged||!e.detail)unseal()});
     $('#skip').addEventListener('click',()=>unseal(true));
@@ -174,6 +181,8 @@
   function replay(){
     if(cover)return;
     menuOpen(false);
+    song.pause();
+    if (song.readyState) song.currentTime=0;
     observer?.disconnect();
     clearTimeout(cardJob);
     stop(invitation);
@@ -224,15 +233,22 @@
   if(location.hash) history.replaceState(null,'',location.pathname+location.search);
   const music=$('#music');
   const song=new Audio();
-  song.loop=true; song.volume=.58; song.preload='none';
+  let musicPaused=false;
+  song.loop=true; song.preload='none';
   function musicState(){
     music.setAttribute('aria-pressed',String(!song.paused));
     music.setAttribute('aria-label',song.paused?'Play music':'Pause music');
   }
-  music.addEventListener('click',async()=>{
-    if(!song.paused){song.pause();return}
-    if(!song.src)song.src='assets/garden-song.mp3';
-    try{await song.play()}catch{music.setAttribute('aria-label','Retry music')}
+  async function playMusic(){
+    if(!song.src)song.src='assets/garden-soft.mp3';
+    try{await song.play()}catch{
+      musicState();
+      if(song.paused&&!musicPaused) music.setAttribute('aria-label','Play music');
+    }
+  }
+  music.addEventListener('click',()=>{
+    musicPaused=!song.paused;
+    if(musicPaused) song.pause(); else playMusic();
   });
   song.addEventListener('play',musicState);
   song.addEventListener('pause',musicState);
