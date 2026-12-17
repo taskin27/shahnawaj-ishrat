@@ -53,6 +53,7 @@
     front.setAttribute('aria-expanded',String(open));
     front.tabIndex=open?-1:0;
     front.inert=open;
+    if(focus)observer?.unobserve(fold);
     if(focus || (open && document.activeElement===front)) (open?refold:front).focus({preventScroll:true});
     if(open && moving() && !cover) burst();
   }
@@ -95,17 +96,26 @@
     observer=new IntersectionObserver(entries=>{
       for(const entry of entries){
         const el=entry.target;
-        if(!entry.isIntersecting || entry.intersectionRatio < 0.31){if(!entry.isIntersecting)once.delete(el);continue;}
+        const enough = el===fold ? .67 : (el===fan ? .55 : .32);
+        const visible = entry.intersectionRect.height / Math.min(entry.boundingClientRect.height, innerHeight);
+        if(!entry.isIntersecting || visible < enough-.005){
+          if(!entry.isIntersecting)once.delete(el);
+          if(el===fold && !el.classList.contains('unfolded')){
+            clearTimeout(cardJob);
+            once.delete(el);
+          }
+          continue;
+        }
         if(once.has(el))continue;
         once.add(el);
-        if(el!==fan&&!el.matches('.calendar')) observer.unobserve(el);
+        if(el!==fan&&el!==fold&&!el.matches('.calendar')) observer.unobserve(el);
         if(el===fold){
-          cardJob=setTimeout(()=>{if(!el.classList.contains('unfolded'))changeCard(true)},970)
+          cardJob=setTimeout(()=>{observer?.unobserve(el); if(!el.classList.contains('unfolded'))changeCard(true)},970)
         }else if(el.matches('.calendar')) calendarShow();
         else if(el===fan)fanOpen();
         else appear(el,0,19)
       }
-    },{threshold:0.32});
+    },{threshold:[0,.1,.15,.2,.25,.32,.4,.45,.5,.55,.6,.67,.75,.9]});
     [...blocks,fold,$('.calendar'),fan].forEach(el=>observer.observe(el));
   }
   function unseal(skip=false){
