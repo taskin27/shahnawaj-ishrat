@@ -23,9 +23,9 @@
   <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
   <link rel="preload" href="assets/cover.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/script.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="garden.css">
-  <script src="invitation.js" defer></script>
-  <noscript><style>#cover, #share, .countdown { display:none!important } body {overflow:auto!important}</style></noscript>
+  <link rel="stylesheet" href="garden.css?v=2">
+  <script src="invitation.js?v=2" defer></script>
+  <noscript><style>#cover, #share, .countdown,.tools,.shortcut,.card-front,.refold,.petals,.butterfly { display:none!important } body {overflow:auto!important}.fold .family{visibility:visible!important}</style></noscript>
 </head>
 <body>
   <div class="ambience" aria-hidden="true"></div>
@@ -57,42 +57,103 @@
           <span id="cover-names" class="cover-names">Shahnawaj <span>&amp;</span> Ishrat</span>
           <time id="cover-date" datetime="2027-01-01">01 January 2027</time>
         </span>
+        <svg class="chains" viewBox="0 0 400 46" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M0 3 Q104 69 200 3 Q296 69 400 3" stroke-dasharray="1 3" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M0 3 Q113 51 200 3 Q287 51 400 3"/>
+        </svg>
         <span class="glow" aria-hidden="true"></span>
-        <span class="tap">Tap to open</span>
+        <span id="pearl" aria-hidden="true"><i></i></span>
+        <span class="tap">Tap to open<span>or pull the pearl</span></span>
       </button>
       <button type="button" id="skip" aria-controls="invitation">Skip opening</button>
     </div>
+    <div class="veil" aria-hidden="true"></div>
   </div>
+  <div class="petals" aria-hidden="true"></div>
   <main id="invitation" tabindex="-1">
-    <div class="paper">
-      <section class="blessing" aria-label="Dua">
+    <section class="hero" id="beginning" aria-label="Wedding reception">
+      <img class="couple-art" src="assets/sunset.webp" width="900" height="1600" alt="A bride and groom walking hand in hand towards a sunlit garden pavilion." decoding="async">
+      <div class="title-art">
         <p class="bismillah" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-        <img class="couple-art" src="assets/garden-walk.webp" width="1536" height="1024" alt="Illustration of a bride in maroon and a groom in ivory walking hand in hand through a rose garden.">
-        <p class="dua">"May Allah (SWT) bless this union with love, barakah, and guidance, granting them a life rich in Imaan, prosperity, and peace along the path of righteousness." <span>Aameen.</span></p>
-      </section>
-      <svg aria-hidden="true" class="divider"><use href="#ornament"/></svg>
-      <section class="family" aria-label="Wedding invitation">
-        <p class="hosts">Mr. Kazi Showkat Ali <span>&amp;</span> Mrs. Rahima Akter</p>
-        <p class="welcome">With joyful hearts and the blessings of the Almighty, we warmly invite you to the Wedding Reception of our son.</p>
         <h1>Shahnawaj <span>with</span> Ishrat</h1>
-        <p class="parents"><span>Daughter of</span> Hazi Md Mahbubul Quader <span>and Mrs. Shahanara Quader</span></p>
-      </section>
+        <p class="hero-date">01 January 2027 <i>·</i> Dhaka</p>
+      </div>
+      <span class="butterfly" aria-hidden="true"></span>
+      <a class="shortcut" href="#letter">Our invitation <svg width="14" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </section>
+    <div class="paper">
+      <section class="blessing reveal" aria-label="Dua"><p class="dua">"May Allah (SWT) bless this union with love, barakah, and guidance, granting them a life rich in Imaan, prosperity, and peace along the path of righteousness." <span>Aameen.</span></p></section>
       <svg aria-hidden="true" class="divider"><use href="#ornament"/></svg>
-      <section class="occasion reveal" aria-label="Reception date and time">
-        <time datetime="2027-01-01T19:00:00+06:00" id="event"><strong>Friday, January 01, 2027,</strong> <span>7:00 PM <small>(Asia/Dhaka)</small></span></time>
-        <a class="action" href="reception.ics" download="Shahnawaj-and-Ishrat.ics"><svg aria-hidden="true"><use href="#calendar"/></svg>Add to Calendar</a>
+      <section class="letter reveal" id="letter" aria-label="Wedding invitation">
+        <h2 class="section-title">Our <em>invitation</em></h2>
+        <div class="fold">
+          <div id="family" class="family">
+            <p class="hosts">Mr. Kazi Showkat Ali <span>&amp;</span> Mrs. Rahima Akter</p>
+            <p class="welcome">With joyful hearts and the blessings of the Almighty, we warmly invite you to the Wedding Reception of our son.</p>
+            <svg aria-hidden="true" class="divider"><use href="#ornament"/></svg>
+            <p class="two-names">Shahnawaj <span>with</span> Ishrat</p>
+            <p class="parents"><span>Daughter of</span> Hazi Md Mahbubul Quader <span>and Mrs. Shahanara Quader</span></p>
+          </div>
+          <button type="button" class="card-front" aria-label="Open the family invitation" aria-controls="family" aria-expanded="false">
+            <span class="door d-left"></span><span class="door d-right"></span>
+            <span class="stamp">S<span>&amp;</span>I</span>
+            <span class="fold-hint">Tap the seal</span>
+          </button>
+        </div>
+        <button class="refold" type="button" aria-controls="family">Fold card</button>
       </section>
-      <div class="countdown reveal" role="timer" aria-label="Time until the reception" aria-live="off">
+      <section class="occasion reveal" id="date" aria-label="Reception date and time">
+        <h2 class="section-title">Save the <em>date</em></h2>
+        <div class="calendar">
+          <button class="medallion" type="button" aria-label="Replay the calendar animation"><span class="stamp">S<span>&amp;</span>I</span></button>
+          <table aria-label="January 2027">
+            <caption>January <span>2027</span></caption>
+            <thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead>
+            <tbody><tr><td></td><td></td><td></td><td></td><td></td><td class="first"><time datetime="2027-01-01" aria-label="Friday 1 January, wedding reception">1</time><svg class="heart" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 40C18 35 3 24 3 14C3 2 16-1 24 10C32-1 45 2 45 14C45 24 30 36 24 40Z"/></svg></td><td>2</td></tr>
+<tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+<tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+<tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+<tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+<tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+          </table>
+          <time datetime="2027-01-01T19:00:00+06:00" id="event"><strong>Friday, January 01, 2027,</strong> <span>7:00 PM <small>(Asia/Dhaka)</small></span></time>
+        <a class="action" href="reception.ics" download="Shahnawaj-and-Ishrat.ics"><svg aria-hidden="true"><use href="#calendar"/></svg>Add to Calendar</a>
+      
+        </div>
+      </section>
+      
+<div class="countdown reveal" role="timer" aria-label="Time until the reception" aria-live="off">
         <div><b>00</b>Days</div><div><b>00</b>Hours</div><div><b>00</b>Minutes</div><div><b>00</b>Seconds</div>
       </div>
-      <section class="venue reveal">
-        <h2>Venue</h2>
-        <p class="place">GREEN GARDEN <span>(Rooftop Lounge)</span></p>
+      <section id="celebration" class="venue reveal">
+        <h2 class="section-title">The <em>celebration</em></h2><button class="fan" type="button" aria-label="Replay the celebration fan">
+  <svg viewBox="0 0 320 200" aria-hidden="true">
+    <defs>
+      <linearGradient id="foldGold">
+        <stop stop-color="#3a0816"/><stop offset=".38" stop-color="#911532"/>
+        <stop offset=".51" stop-color="#ad2840"/><stop offset=".55" stop-color="#681025"/><stop offset="1" stop-color="#430518"/>
+      </linearGradient>
+      <g id="leaf">
+        <path d="M160 151 L147.1 12 Q160 5 172.9 12 L160 151" fill="url(#foldGold)" stroke="#b9843a" stroke-width=".55"/>
+        <path d="M148 17Q160 10 172 17M148 20Q160 13 172 20M151 60 Q160 54 169 60M151.7 64 Q160 59 168.3 64 M160 22L160 145" stroke="#deb36a" fill="none" stroke-width=".9"/>
+        <path d="M160 23C156 32 146 42 160 53C174 42 164 32 160 23ZM160 31Q150 44 160 49Q170 44 160 31Z" fill="#f4d593" fill-rule="evenodd"/>
+        <circle cx="160" cy="79" r="2" fill="#cfab63"/>
+        <path d="M160 89V145" stroke="#d19b52" stroke-width="2.8"/>
+      </g>
+    </defs>
+    <g class="pleats"></g>
+    <g class="tassel" stroke="#9b621d" stroke-width="1.4"><path d="M160 154v25"/><circle cx="160" cy="172" r="4" fill="#ecc585"/><path d="M160 176l-5 17q5 5 10 0Z" fill="#811534"/></g>
+  </svg>
+  <span class="stamp">S<span>&amp;</span>I</span>
+</button>
+
+        <div class="place-details"><p class="place">GREEN GARDEN <span>(Rooftop Lounge)</span></p>
         <address>Daffodil Plaza, 4/2, Sobhanbag, Mirpur Rd, Dhanmondi, Dhaka 1207</address>
-        <a class="action" href="https://www.google.com/maps/search/?api=1&amp;query=Green+Garden+Rooftop+Lounge+Daffodil+Plaza+4%2F2+Sobhanbag+Mirpur+Road+Dhanmondi+Dhaka+1207" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#pin"/></svg>View on Google Maps</a>
+        <a class="action" href="https://www.google.com/maps/search/?api=1&amp;query=Green+Garden+Rooftop+Lounge+Daffodil+Plaza+4%2F2+Sobhanbag+Mirpur+Road+Dhanmondi+Dhaka+1207" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#pin"/></svg>View on Google Maps</a></div>
       </section>
       <svg aria-hidden="true" class="divider"><use href="#ornament"/></svg>
-      <section class="rsvp reveal">
+      <section id="rsvp" class="rsvp reveal">
         <h2>RSVP</h2>
         <div class="numbers">
           <a href="tel:+8801671455433"><svg aria-hidden="true"><use href="#phone"/></svg>01671455433</a>
@@ -107,5 +168,25 @@
       </footer>
     </div>
   </main>
+  <div class="tools" hidden>
+    <button id="music" class="round" type="button" aria-pressed="false" aria-label="Play music">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l11-2v11M9 10l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path class="mute" d="M3 3l18 18"/></svg>
+    </button>
+    <button id="again" class="round" type="button" aria-label="Replay opening">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5v6h6M4 10a8.5 8.5 0 1 1 .5 6"/></svg>
+    </button>
+    <button id="menu" class="round" aria-label="Invitation menu" type="button" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h12"/></svg>
+    </button>
+    <nav id="links" aria-label="Invitation sections" hidden>
+      <a href="#beginning">Shahnawaj &amp; Ishrat</a>
+      <a href="#letter">Our invitation</a>
+      <a href="#date">Save the date</a>
+      <a href="#celebration">The celebration</a>
+      <a href="#rsvp">RSVP &amp; Share</a>
+      <button id="replay" type="button">Replay opening</button>
+      <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+    </nav>
+  </div>
 </body>
 </html>
