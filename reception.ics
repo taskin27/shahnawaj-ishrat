@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shahnawaj and Ishrat//Wedding Reception//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:shahnawaj-ishrat-20270101T130000Z@taskin27.github.io
+DTSTAMP:20261217T154500Z
+DTSTART:20270101T130000Z
+DTEND:20270101T150000Z
+SUMMARY:Shahnawaj & Ishrat — Wedding Reception
+LOCATION:GREEN GARDEN (Rooftop Lounge)\, Daffodil Plaza\, 4/2\, Sobhan
+ bag\, Mirpur Rd\, Dhanmondi\, Dhaka 1207
+DESCRIPTION:Friday\, January 01\, 2027\, 7:00 PM (Asia/Dhaka)
+URL:https://taskin27.github.io/shahnawaj-ishrat/
+END:VEVENT
+END:VCALENDAR
